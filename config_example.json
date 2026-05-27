@@ -1,0 +1,31 @@
+{
+  "dataset": "sift1m",
+  "data_dir": "data",
+  "results_dir": "results",
+  "graphs_dir": "graphs",
+  "save_graphs": true,
+  "load_graphs": true,
+  "num_threads": 8,
+  "hnsw": {
+    "M": 16,
+    "M0": 32,
+    "ef_construction": 200,
+    "use_heuristic": true
+  },
+  "search": {
+    "k": 5,
+    "ef_values": [32, 40, 50, 64, 72]
+  },
+  "experiments": [
+    {
+      "num_shards": 2,
+      "algorithms": [
+        {"name": "NGM",  "params": {"jump_ef": 20}},
+        {"name": "SIGM", "params": {"ef_construction": 32}},
+        {"name": "ESM",  "params": {"join_frac": 20}},
+        {"name": "IGTM", "params": {"jump_ef": 20, "local_ef": 5, "next_step_k": 3, "next_step_ef": 3, "M": 1}},
+        {"name": "CGTM", "params": {"jump_ef": 20, "local_ef": 5, "next_step_k": 3, "next_step_ef": 3, "M": 1}}
+      ]
+    }
+  ]
+}
